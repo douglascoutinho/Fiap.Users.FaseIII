@@ -1,0 +1,44 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: users-api-deployment
+  labels:
+    app: svc-users-api
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: svc-users-api
+  template:
+    metadata:
+      labels:
+        app: svc-users-api
+    spec:
+      containers:
+        - name: container-users-api
+          image: douglasloc/src-api-users:v4
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 8081
+          envFrom:
+            - secretRef:
+                name: users-data-base-credentials
+            - secretRef:
+                name: users-key-credentials
+          env:
+            - name: AzureStorage__ConnectionString
+              valueFrom:
+                secretKeyRef:
+                  name: azure-storage-credentials
+                  key: connection-string
+            - name: MongoDb__ConnectionString
+              value: "mongodb://mongodb-svc:27017"
+            - name: ASPNETCORE_URLS
+              value: "http://+:8081"
+            - name: ASPNETCORE_ENVIRONMENT
+              value: "Development"
+          readinessProbe:
+            tcpSocket:
+              port: 8081
+            initialDelaySeconds: 5
+            periodSeconds: 10

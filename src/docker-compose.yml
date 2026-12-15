@@ -1,0 +1,52 @@
+# Ambiente local: Azurite (emulador das filas do Azure) + MongoDB + API de usuários.
+# Para publicar em uma conta real do Azure, defina AZURE_STORAGE_CONNECTION_STRING antes de subir.
+x-azure-storage-env: &azure-storage-env
+  AzureStorage__ConnectionString: "${AZURE_STORAGE_CONNECTION_STRING:-DefaultEndpointsProtocol=http;AccountName=devstoreaccount1;AccountKey=Eby8vdM02xNOcqFlqUwJPLlmEtlCDXJ1OUzFT50uSRZ6IFsuFq2UVErCz4I6tq/K1SZFPTOtr/KBHBeksoGMGw==;QueueEndpoint=http://azurite:10001/devstoreaccount1;}"
+
+services:
+  azurite:
+    image: mcr.microsoft.com/azure-storage/azurite
+    container_name: azurite
+    command: azurite-queue --queueHost 0.0.0.0 --location /data --skipApiVersionCheck
+    ports:
+      - "10001:10001"
+    volumes:
+      - azurite_data:/data
+    networks:
+      - app_net
+    restart: unless-stopped
+
+  mongo:
+    image: mongo:7
+    container_name: mongo
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+    networks:
+      - app_net
+    restart: unless-stopped
+
+  api-users:
+    build:
+      context: .                              # raiz da solução
+      dockerfile: Fiap.Users.Api/Dockerfile
+    container_name: container-api-users
+    ports:
+      - "8081:8081"
+    environment:
+      <<: *azure-storage-env
+      MongoDb__ConnectionString: "mongodb://mongo:27017"
+    depends_on:
+      - azurite
+      - mongo
+    networks:
+      - app_net
+
+volumes:
+  azurite_data:
+  mongo_data:
+
+networks:
+  app_net:
+    driver: bridge
