@@ -42,13 +42,13 @@ namespace Fiap.Users.Api.Controllers
       CancellationToken cancellationToken = default)
     {
       var filtro = new FiltroEventoUsuario
-      {
-        Tipo = tipo,
-        UsuarioId = idUsuario,
-        Email = email,
-        De = de,
-        Ate = ate
-      };
+      (
+        tipo : tipo,
+        usuarioId: idUsuario,
+        email : email,
+        dataInicio : de,
+        dataFim: ate
+      );
 
       var eventos = await _eventoUsuarioService.BuscarAsync(filtro, Math.Max(offSet, 0), Math.Clamp(limit, 1, 200), cancellationToken);
 

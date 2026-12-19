@@ -10,13 +10,13 @@ namespace Fiap.Users.Domain.Services
   {
     IUsuarioRepository _usuarioRepository;
     IGenerateToken _generateToken;
-    IEventoUsuarioRepository _eventos;
+    IEventoUsuarioRepository  _eventoUsuarioRepository;
 
-    public AuthService(IUsuarioRepository usuarioRepository, IGenerateToken generateToken, IEventoUsuarioRepository eventos)
+    public AuthService(IUsuarioRepository usuarioRepository, IGenerateToken generateToken, IEventoUsuarioRepository  eventoUsuarioRepository)
     {
       _usuarioRepository = usuarioRepository;
       _generateToken = generateToken;
-      _eventos = eventos;
+      _eventoUsuarioRepository = eventoUsuarioRepository;
     }
 
     public string Autenticar(string? login, string? senha, string? Key, string? issuer)
@@ -25,7 +25,7 @@ namespace Fiap.Users.Domain.Services
 
       if (usuarioExistente == null)
       {
-        _eventos.Registrar(new EventoUsuario
+        _eventoUsuarioRepository.Registrar(new EventoUsuario
         (
           tipo :TipoEventoUsuarioEnum.LoginFalha.ToString(),
           email : login?.Trim().ToLowerInvariant()
@@ -36,7 +36,7 @@ namespace Fiap.Users.Domain.Services
 
       var token = _generateToken.Autenticar(usuarioExistente, Key, issuer);
 
-      _eventos.Registrar(new EventoUsuario
+      _eventoUsuarioRepository.Registrar(new EventoUsuario
       (
         tipo : TipoEventoUsuarioEnum.LoginSucesso.ToString(),
         usuarioId  : usuarioExistente.Id,

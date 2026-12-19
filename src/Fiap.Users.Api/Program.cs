@@ -33,6 +33,10 @@ builder.Services.AddControllers().AddJsonOptions(options =>
 
 builder.Services.AddEndpointsApiExplorer();
 
+#region Swagger
+
+
+
 builder.Services.AddSwaggerGen(options =>
 {
   var generalInfo = new
@@ -90,6 +94,8 @@ builder.Services.AddSwaggerGen(options =>
     });
 });
 
+#endregion
+
 #region [JWT] 
 var jwtKey = builder.Configuration["Jwt:Key"]?.Length > 0 ? builder.Configuration["Jwt:Key"] : "A506DE7F-4EAC-4F2E-B8CF-0B67D8696117";
 var jwtIssuer = builder.Configuration["Jwt:Issuer"];
@@ -118,8 +124,9 @@ builder.Services.AddAuthorization(options =>
   options.AddPolicy("Admin", policy => policy.RequireRole("Admin"));
 });
 
-builder.Services.RegisterDependencies(builder.Configuration);
 #endregion
+
+builder.Services.RegisterDependencies(builder.Configuration);
 
 var app = builder.Build();
 

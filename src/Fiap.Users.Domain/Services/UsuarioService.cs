@@ -13,13 +13,13 @@ namespace Fiap.Users.Domain.Services
   {
     IUsuarioRepository _usuarioRepository;
     IQueueService _queue;
-    IEventoUsuarioRepository _eventos;
+    IEventoUsuarioRepository  _eventoUsuarioRepository;
 
-    public UsuarioService(IUsuarioRepository usuarioRepository, IQueueService queue, IEventoUsuarioRepository eventos)
+    public UsuarioService(IUsuarioRepository usuarioRepository, IQueueService queue, IEventoUsuarioRepository  eventoUsuarioRepository)
     {
       _usuarioRepository = usuarioRepository;
       _queue = queue;
-      _eventos = eventos;
+      _eventoUsuarioRepository = eventoUsuarioRepository;
     }
 
     public ICollection<Usuario> Buscar(bool? ativo, int offSet, int limit)
@@ -71,7 +71,7 @@ namespace Fiap.Users.Domain.Services
       _queue.SendMessageAsync("user-created-event", result);
 
 
-      _eventos.Registrar(new EventoUsuario
+      _eventoUsuarioRepository.Registrar(new EventoUsuario
       (
         tipo: TipoEventoUsuarioEnum.UsuarioCriado.ToString(),
         usuarioId: usuario.Id,
@@ -102,7 +102,7 @@ namespace Fiap.Users.Domain.Services
 
       _usuarioRepository.Commit();
 
-      _eventos.Registrar(new EventoUsuario
+      _eventoUsuarioRepository.Registrar(new EventoUsuario
       (
         tipo : TipoEventoUsuarioEnum.UsuarioAlterado.ToString(),
         usuarioId: usuarioExistente.Id,

@@ -13,13 +13,13 @@
     /// <summary>
     /// Nome Evento
     /// </summary>
-    public string? Event { get;  set; }
+    public string? Event { get; set; }
   }
 
   /// <summary>
   /// Event Result
   /// </summary>
-  public class EventResult<T>: EventResult
+  public class EventResult<T> : EventResult
   {
     /// <summary>
     /// Data
