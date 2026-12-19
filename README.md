@@ -378,7 +378,7 @@ unset CS
 Em `k8s/04-deployment-users.yaml`, troque a imagem pela que você publicou (ou mantenha a do repositório, se ela for pública):
 
 ```yaml
-image: <seu-usuario-dockerhub>/src-api-users:v1
+image: <seu-usuario-dockerhub>/src-api-users:v4
 ```
 
 ### Passo 3: Aplique os manifestos
