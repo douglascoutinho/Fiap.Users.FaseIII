@@ -342,7 +342,7 @@ O contexto de build é a **pasta `src`** (a que contém `Fiap.Users.Api`, `Fiap.
 cd src
 docker build -f Fiap.Users.Api/Dockerfile -t <seu-usuario-dockerhub>/src-api-users:v1 .
 docker login
-docker push <seu-usuario-dockerhub>/src-api-users:v1
+docker push <seu-usuario-dockerhub>/src-api-users:v4
 ```
 
 > No Windows, use `Fiap.Users.Api\Dockerfile` (barra invertida) se o terminal reclamar do caminho.
