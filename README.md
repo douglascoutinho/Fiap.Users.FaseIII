@@ -340,7 +340,7 @@ O contexto de build é a **pasta `src`** (a que contém `Fiap.Users.Api`, `Fiap.
 
 ```bash
 cd src
-docker build -f Fiap.Users.Api/Dockerfile -t <seu-usuario-dockerhub>/src-api-users:v1 .
+docker build -f Fiap.Users.Api/Dockerfile -t <seu-usuario-dockerhub>/src-api-users:v4 .
 docker login
 docker push <seu-usuario-dockerhub>/src-api-users:v4
 ```
